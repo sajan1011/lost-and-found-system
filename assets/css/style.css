@@ -1539,3 +1539,76 @@ tbody tr:hover {
         margin-left: 0;
     }
 }
+
+/* My Claims Page */
+
+.claims-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.claim-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.claim-image {
+    height: 180px;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.claim-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.claim-details {
+    padding: 18px;
+}
+
+.claim-details h3 {
+    margin: 0 0 12px;
+    color: #1f2937;
+}
+
+.claim-details p {
+    margin: 9px 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.claim-status {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.claim-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.claim-status.approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.claim-status.rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
