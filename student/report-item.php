@@ -20,14 +20,7 @@ require "../includes/session-check.php";
                 <h1 class="page-title" style="border:none; margin:0; padding:0;">Report an Item</h1>
             </div>
 
-            <?php
-            if (isset($_SESSION['error'])) {
-                ?>
-                <div class="alert alert-error">
-                    <?= htmlspecialchars($_SESSION['error']) ?>
-                <?php
-            }
-            ?>
+           
 
             <div class="form-box">
                 <form action="report-handle.php" method="POST" enctype="multipart/form-data">

@@ -15,7 +15,13 @@ if (!isset($_GET['id']) || !filter_var($_GET['id'], FILTER_VALIDATE_INT)) {
 $item_id = (int) $_GET['id'];
 
 // Fetch report belonging to this student
-$sql = "SELECT * FROM items WHERE id = ? AND user_id = ?";
+$sql = "SELECT * FROM items
+        WHERE id = ?
+        AND (
+            user_id = ?
+            OR (type = 'found' AND status = 'active')
+        )";
+
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "ii", $item_id, $user_id);
 mysqli_stmt_execute($stmt);
@@ -108,12 +114,17 @@ if (!$item) {
 
                     <!-- Action Buttons -->
                     <div class="report-actions">
-                        <a href="edit-item.php?id=<?= (int) $item['id'] ?>" class="edit-btn">
-                            Edit Report
-                        </a>
-                        <a href="my-reports.php" class="view-btn">
-                            Back
-                        </a>
+                        <?php
+                        if ($item['user_id'] == $user_id) {
+                            ?>
+
+                            <a href="edit-item.php?id=<?= $item['id'] ?>">Edit</a>
+
+                            <a href="delete-item.php?id=<?= $item['id'] ?>">Delete</a>
+
+                            <?php
+                        }
+                        ?>
                     </div>
                 </div>
             </div>
