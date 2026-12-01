@@ -64,8 +64,7 @@ if (!$item) {
             </p>
 
             <form action="claim-handle.php" method="POST">
-                <input type="hidden" name="item_id"
-                    value="<?= htmlspecialchars($item['id']) ?>">
+                <input type="hidden" name="item_id" value="<?=$item['id'] ?>">
                 <label>Explain why this item belongs to you</label>
                 <textarea name="message"
                     placeholder="Describe unique features or details that can prove ownership..."
