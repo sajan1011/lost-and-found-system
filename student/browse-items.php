@@ -4,10 +4,8 @@ $current_page = 'browse';
 require "../includes/session-check.php";
 require "../includes/db.php";
 
-
 $search = trim($_GET['search'] ?? '');
 $category = trim($_GET['category'] ?? '');
-
 $user_id = $_SESSION['user_id'];
 
 $sql = "SELECT * FROM items
@@ -183,7 +181,6 @@ $result = mysqli_stmt_get_result($stmt);
         </main>
     </div>
 </body>
-
 </html>
 <?php
 
