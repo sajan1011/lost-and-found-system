@@ -4,33 +4,39 @@ $current_page = 'browse';
 require "../includes/session-check.php";
 require "../includes/db.php";
 
+
 $search = trim($_GET['search'] ?? '');
 $category = trim($_GET['category'] ?? '');
+
 $user_id = $_SESSION['user_id'];
-$sql = "SELECT * FROM items WHERE type = 'found' AND status = 'active' AND user_id != ?";
+
+$sql = "SELECT * FROM items
+        WHERE type = 'found'
+        AND status = 'active'
+        AND user_id != ?";
 $params = [$user_id];
 $types = "i";
 
+// Search by item name or category
 if ($search !== "") {
-$sql .= " AND (item_name LIKE ? OR category LIKE ?)"; 
-   $search_value = "%$search%";
+    $sql .= " AND (item_name LIKE ? OR category LIKE ?)";
+    $search_value = "%$search%";
     $params[] = $search_value;
     $params[] = $search_value;
     $types .= "ss";
 }
 
+// Filter by category
 if ($category !== "") {
     $sql .= " AND category = ?";
     $params[] = $category;
     $types .= "s";
 }
-
 $sql .= " ORDER BY id DESC";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, $types, ...$params);
 mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
-
 ?>
 
 <!DOCTYPE html>
@@ -46,7 +52,10 @@ $result = mysqli_stmt_get_result($stmt);
 
 <body>
     <div class="layout">
-        <?php include "sidebar.php"; ?>
+        <?php
+        include "sidebar.php";
+        ?>
+
         <!-- Main Content -->
         <main class="main">
             <div class="topbar">
@@ -59,14 +68,16 @@ $result = mysqli_stmt_get_result($stmt);
             <div class="browse-tools">
 
                 <!-- Search -->
-                <form method="GET" action="browse-item.php" class="small-search">
+                <form method="GET" action="browse-items.php" class="small-search">
                     <input type="text" name="search" placeholder="Search items..."
                         value="<?= htmlspecialchars($search) ?>">
+                    <input type="hidden" name="category" value="<?= htmlspecialchars($category) ?>">
                     <button type="submit">🔍</button>
                 </form>
 
                 <!-- Filter -->
-                <form method="GET" action="browse-item.php" class="small-filter">
+                <form method="GET" action="browse-items.php" class="small-filter">
+                    <input type="hidden" name="search" value="<?= htmlspecialchars($search) ?>">
                     <select name="category">
                         <option value="">All Categories</option>
                         <option value="Bag" <?= $category == 'Bag' ? 'selected' : '' ?>>Bag</option>
@@ -119,7 +130,7 @@ $result = mysqli_stmt_get_result($stmt);
                                     <strong>Category:</strong>
                                     <?= htmlspecialchars($item['category']) ?>
                                 </p>
-                              
+
                                 <?php
 
                                 if (!empty($item['location'])) {
