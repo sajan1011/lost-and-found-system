@@ -1,5 +1,6 @@
 
 <?php
+
 require "../includes/admin-check.php";
 require "../includes/db.php";
 
@@ -37,15 +38,25 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     throw new Exception("This item is no longer available.");
                 }
 
+                // Approve this claim
                 $sql = "UPDATE claims SET status = 'approved' WHERE id = ?";
                 $stmt = mysqli_prepare($conn, $sql);
                 mysqli_stmt_bind_param($stmt, "i", $claim_id);
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_close($stmt);
 
+                // Mark the item as claimed
                 $sql = "UPDATE items SET status = 'claimed' WHERE id = ?";
                 $stmt = mysqli_prepare($conn, $sql);
                 mysqli_stmt_bind_param($stmt, "i", $claim['item_id']);
+                mysqli_stmt_execute($stmt);
+                mysqli_stmt_close($stmt);
+
+                // Reject the other pending claims for this item
+                $sql = "UPDATE claims SET status = 'rejected'
+            WHERE item_id = ? AND id != ? AND status = 'pending'";
+                $stmt = mysqli_prepare($conn, $sql);
+                mysqli_stmt_bind_param($stmt, "ii", $claim['item_id'], $claim_id);
                 mysqli_stmt_execute($stmt);
                 mysqli_stmt_close($stmt);
 
@@ -92,79 +103,76 @@ $result = mysqli_query($conn, $sql);
 </head>
 <body>
 
-<div class="layout">
+    <div class="layout">
 
-    <?php include "sidebar.php"; ?>
+        <?php include "sidebar.php"; ?>
 
-    <main class="main">
-        <h1>Manage Claims</h1>
+        <main class="main">
+            <h1>Manage Claims</h1>
 
-        <?php if (isset($_SESSION['success'])) { ?>
-            <p><?= htmlspecialchars($_SESSION['success']) ?></p>
-            <?php unset($_SESSION['success']); ?>
-        <?php } ?>
+            <?php if (isset($_SESSION['success'])) { ?>
+                <p><?= htmlspecialchars($_SESSION['success']) ?></p>
+                <?php unset($_SESSION['success']); ?>
+            <?php } ?>
 
-        <?php if (isset($_SESSION['error'])) { ?>
-            <p><?= htmlspecialchars($_SESSION['error']) ?></p>
-            <?php unset($_SESSION['error']); ?>
-        <?php } ?>
+            <?php if (isset($_SESSION['error'])) { ?>
+                <p><?= htmlspecialchars($_SESSION['error']) ?></p>
+                <?php unset($_SESSION['error']); ?>
+            <?php } ?>
 
-        <table border="1" cellpadding="10">
-            <tr>
-                <th>Claim ID</th>
-                <th>Item</th>
-                <th>Claimant</th>
-                <th>Email</th>
-                <th>Message</th>
-                <th>Date</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
+            <table border="1" cellpadding="10">
+                <tr>
+                    <th>Claim ID</th>
+                    <th>Item</th>
+                    <th>Claimant</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
 
-            <?php if (mysqli_num_rows($result) > 0) { ?>
-                <?php while ($claim = mysqli_fetch_assoc($result)) { ?>
+                <?php if (mysqli_num_rows($result) > 0) { ?>
+                    <?php while ($claim = mysqli_fetch_assoc($result)) { ?>
+                        <tr>
+                            <td><?= $claim['id'] ?></td>
+                            <td><?= htmlspecialchars($claim['item_name']) ?></td>
+                            <td><?= htmlspecialchars($claim['claimant_name']) ?></td>
+                            <td><?= htmlspecialchars($claim['email']) ?></td>
+                            <td><?= nl2br(htmlspecialchars($claim['message'])) ?></td>
+                            <td><?= htmlspecialchars($claim['created_at']) ?></td>
+                            <td><?= htmlspecialchars($claim['status']) ?></td>
+
+                            <td>
+                        <?php if ($claim['status'] == 'pending') { ?>
+
+                            <form method="POST">
+                                <input type="hidden" name="claim_id" value="<?= $claim['id'] ?>">
+
+                                <button type="submit" name="action" value="approve">
+                                    Approve
+                                </button>
+
+                                <button type="submit" name="action" value="reject">
+                                    Reject
+                                </button>
+                            </form>
+
+                        <?php } else { ?>
+                            No action
+                        <?php } ?>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                <?php } else { ?>
                     <tr>
-                        <td><?= $claim['id'] ?></td>
-                        <td><?= htmlspecialchars($claim['item_name']) ?></td>
-                        <td><?= htmlspecialchars($claim['claimant_name']) ?></td>
-                        <td><?= htmlspecialchars($claim['email']) ?></td>
-                        <td><?= nl2br(htmlspecialchars($claim['message'])) ?></td>
-                        <td><?= htmlspecialchars($claim['created_at']) ?></td>
-                        <td><?= htmlspecialchars($claim['status']) ?></td>
-
-                        <td>
-                            <?php if ($claim['status'] == 'pending') { ?>
-
-                                <form method="POST">
-                                    <input type="hidden" name="claim_id"
-                                           value="<?= $claim['id'] ?>">
-
-                                    <button type="submit" name="action"
-                                            value="approve">
-                                        Approve
-                                    </button>
-
-                                    <button type="submit" name="action"
-                                            value="reject">
-                                        Reject
-                                    </button>
-                                </form>
-
-                            <?php } else { ?>
-                                No action
-                            <?php } ?>
-                        </td>
+                        <td colspan="8">No claims found.</td>
                     </tr>
                 <?php } ?>
-            <?php } else { ?>
-                <tr>
-                    <td colspan="8">No claims found.</td>
-                </tr>
-            <?php } ?>
-        </table>
-    </main>
+            </table>
+        </main>
 
-</div>
+    </div>
 
 </body>
 </html>

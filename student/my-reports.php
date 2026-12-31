@@ -163,9 +163,7 @@ $result = mysqli_stmt_get_result($stmt);
                     <div class="no-items">
                         <h3>No reports found</h3>
                         <p>You have not reported any items yet.</p>
-                        <a href="report-item.php" class="report-new-btn">
-                            + Report Your First Item
-                        </a>
+                      
                     </div>
                 <?php } ?>
             </div>
