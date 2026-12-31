@@ -28,7 +28,7 @@ HTML, CSS, PHP and MySQL
    git clone https://github.com/sajan1011/lost-and-found-system.git
    ```
 3. Open `http://localhost/phpmyadmin` and create a database named `lost_found_db`.
-4. Import `` into it.
+4. Import `database/lost_found_db.sql` into it.
 5. Check the connection settings in `includes/db.php` (default: user `root`, empty password, port `3306`).
 6. Visit `http://localhost/lost-and-found-system/`.
 
