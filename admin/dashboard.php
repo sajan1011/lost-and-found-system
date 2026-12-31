@@ -3,7 +3,6 @@
 require "../includes/admin-check.php";
 require "../includes/db.php";
 
-
 // Total registered students
 $sql = "SELECT COUNT(*) AS total FROM users WHERE role = 'student'";
 $result = mysqli_query($conn, $sql);
@@ -29,32 +28,45 @@ $pending_claims = mysqli_fetch_assoc($result)['total'];
 <html>
 <head>
     <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body>
 
-    <h1>Admin Dashboard</h1>
+    <div class="layout">
 
-    <h2>Dashboard Overview</h2>
+        <?php include "sidebar.php"; ?>
 
-    <div>
-        <h3>Total Students</h3>
-        <p><?= $students ?></p>
-    </div>
+        <main class="main">
 
-    <div>
-        <h3>Total Lost Items</h3>
-        <p><?= $lost_items ?></p>
-    </div>
+            <h1>Admin Dashboard</h1>
+            <h2>Dashboard Overview</h2>
 
-    <div>
-        <h3>Total Found Items</h3>
-        <p><?= $found_items ?></p>
-    </div>
+            <div class="dashboard-cards">
 
-    <div>
-        <h3>Pending Claims</h3>
-        <p><?= $pending_claims ?></p>
+                <div class="dashboard-card">
+                    <h3>Total Students</h3>
+                    <p><?= $students ?></p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Total Lost Items</h3>
+                    <p><?= $lost_items ?></p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Total Found Items</h3>
+                    <p><?= $found_items ?></p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Pending Claims</h3>
+                    <p><?= $pending_claims ?></p>
+                </div>
+
+            </div>
+
+        </main>
+
     </div>
 
 </body>
