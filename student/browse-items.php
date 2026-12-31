@@ -152,11 +152,11 @@ $result = mysqli_stmt_get_result($stmt);
                         ?>
                         <?php
 
-                        if (!empty($item['date_found'])) {
+                        if (!empty($item['date_reported'])) {
                             ?>
                             <p>
-                                <strong>Date Found:</strong>
-                            <?= htmlspecialchars($item['date_found']) ?>
+                                <strong>Date Reported:</strong>
+                            <?= htmlspecialchars($item['date_reported']) ?>
                             </p>
                             <?php
 
