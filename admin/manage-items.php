@@ -28,7 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['delete_item'])) {
                     unlink($image_path);
                 }
             }
-
             $_SESSION['success'] = "Item deleted successfully.";
         } else {
             $_SESSION['error'] = "Unable to delete item.";
@@ -42,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['delete_item'])) {
 }
 
 // Get all items
-$sql = "SELECT items.*, users.name
+$sql = "SELECT items.*, users.full_name
         FROM items
         INNER JOIN users ON items.user_id = users.id
         ORDER BY items.id DESC";
@@ -54,6 +53,7 @@ $result = mysqli_query($conn, $sql);
 <html>
 <head>
     <title>Manage Items</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body>
 
@@ -105,7 +105,7 @@ $result = mysqli_query($conn, $sql);
                         <td><?= htmlspecialchars($item['type']) ?></td>
                         <td><?= htmlspecialchars($item['category']) ?></td>
                         <td><?= htmlspecialchars($item['location']) ?></td>
-                        <td><?= htmlspecialchars($item['name']) ?></td>
+                        <td><?= htmlspecialchars($item['full_name']) ?></td>
                         <td><?= htmlspecialchars($item['status']) ?></td>
 
                         <td>
@@ -129,8 +129,6 @@ $result = mysqli_query($conn, $sql);
             <?php } ?>
         </table>
     </main>
-
 </div>
-
 </body>
 </html>
