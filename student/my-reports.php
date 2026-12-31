@@ -90,7 +90,7 @@ $result = mysqli_stmt_get_result($stmt);
             <div class="reports-section-header">
                 <div>
                     <h2>Your Reports</h2>
-                    <span><?= $counts['total'] ?> reports found</span>
+
                 </div>
             </div>
 
@@ -102,13 +102,13 @@ $result = mysqli_stmt_get_result($stmt);
 
                             <!-- Item Image -->
                             <div class="report-image">
-                                <?php if (!empty($item['image'])) { ?>
-                                    <img src="../<?= htmlspecialchars($item['image']) ?>"
-                                        alt="<?= htmlspecialchars($item['item_name']) ?>">
+                        <?php if (!empty($item['image'])) { ?>
+                            <img src="../<?= htmlspecialchars($item['image']) ?>"
+                                alt="<?= htmlspecialchars($item['item_name']) ?>">
 
-                                <?php } else { ?>
-                                    <div class="placeholder-image">📦</div>
-                                <?php } ?>
+                        <?php } else { ?>
+                            <div class="placeholder-image">📦</div>
+                        <?php } ?>
                             </div>
 
                             <!-- Item Information -->
@@ -116,42 +116,28 @@ $result = mysqli_stmt_get_result($stmt);
                                 <div class="report-title-row">
                                     <div>
                                         <span class="report-type <?= $item['type'] == 'lost' ? 'lost' : 'found' ?>">
-                                            <?= strtoupper(htmlspecialchars($item['type'])) ?>
+                        <?= strtoupper(htmlspecialchars($item['type'])) ?>
                                         </span>
                                         <h3>
-                                            <?= htmlspecialchars($item['item_name']) ?>
+                        <?= htmlspecialchars($item['item_name']) ?>
                                         </h3>
                                     </div>
                                 </div>
 
                                 <!-- Item Details -->
                                 <div class="report-details">
-                                    <span>
-                                        📁 <?= htmlspecialchars($item['category']) ?>
-                                    </span>
-                                    <?php 
-                                    if (!empty($item['location'])) { ?>
-                                        <span>
-                                            📍 <?= htmlspecialchars($item['location']) ?>
-                                        </span>
-                                    <?php } ?>
-
-                                    <span>
-                                        📅
-                                        <?php
-                                        if ($item['type'] == 'lost') {
-                                            echo htmlspecialchars($item['date_lost'] ?? '');
-                                        } else {
-                                            echo htmlspecialchars($item['date_found'] ?? '');
-                                        }
-                                        ?>
-                                    </span>
-
+                                    <span><svg viewBox="0 0 24 24"><path
+                                        d="M3 6h6l2 2h10v11H3z"/></svg><?= htmlspecialchars($item['category']) ?></span>
+                                    <span><svg viewBox="0 0 24 24"><path
+                                        d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10"
+                                            r="2"/></svg><?= htmlspecialchars($item['location']) ?></span>
+                                    <span><svg viewBox="0 0 24 24"><path
+                                        d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg><?= date('d M Y', strtotime($item['date_reported'])) ?></span>
                                 </div>
 
                                 <!-- Description -->
                                 <p class="report-description">
-                                    <?= htmlspecialchars($item['description'] ?? '') ?>
+                        <?= htmlspecialchars($item['description'] ?? '') ?>
                                 </p>
 
                                 <!-- Actions -->

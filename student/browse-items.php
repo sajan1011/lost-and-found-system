@@ -1,4 +1,5 @@
 <?php
+
 $current_page = 'browse';
 
 require "../includes/session-check.php";
@@ -51,6 +52,7 @@ $result = mysqli_stmt_get_result($stmt);
 <body>
     <div class="layout">
         <?php
+
         include "sidebar.php";
         ?>
 
@@ -67,10 +69,14 @@ $result = mysqli_stmt_get_result($stmt);
 
                 <!-- Search -->
                 <form method="GET" action="browse-items.php" class="small-search">
-                    <input type="text" name="search" placeholder="Search items..."
-                        value="<?= htmlspecialchars($search) ?>">
+                    <div class="search-box">
+                        <button type="submit" aria-label="Search">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                        </button>
+                        <input type="text" name="search" placeholder="Search items..."
+                            value="<?= htmlspecialchars($search) ?>">
+                    </div>
                     <input type="hidden" name="category" value="<?= htmlspecialchars($category) ?>">
-                    <button type="submit">🔍</button>
                 </form>
 
                 <!-- Filter -->
@@ -78,15 +84,14 @@ $result = mysqli_stmt_get_result($stmt);
                     <input type="hidden" name="search" value="<?= htmlspecialchars($search) ?>">
                     <select name="category">
                         <option value="">All Categories</option>
-                        <option value="Bag" <?= $category == 'Bag' ? 'selected' : '' ?>>Bag</option>
-                        <option value="Phone" <?= $category == 'Phone' ? 'selected' : '' ?>>Phone</option>
-                        <option value="ID Card" <?= $category == 'ID Card' ? 'selected' : '' ?>>ID Card</option>
-                        <option value="Key" <?= $category == 'Key' ? 'selected' : '' ?>>Key</option>
-                        <option value="Book" <?= $category == 'Book' ? 'selected' : '' ?>>Book</option>
-                        <option value="Clothing" <?= $category == 'Clothing' ? 'selected' : '' ?>>Clothing</option>
-                        <option value="Other" <?= $category == 'Other' ? 'selected' : '' ?>>Other</option>
+                        <?php foreach (['ID Card', 'Books / Notes', 'Laptop', 'Phone', 'Water Bottle', 'Keys', 'Bag', 'Wallet', 'Stationery', 'Other'] as $c) { ?>
+                            <option value="<?= $c ?>" <?= $category === $c ? 'selected' : '' ?>><?= $c ?></option>
+                        <?php } ?>
                     </select>
-                    <button type="submit">Filter</button>
+                    <button type="submit">
+                        <svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg>
+                        Filter
+                    </button>
                 </form>
             </div>
 
@@ -97,59 +102,66 @@ $result = mysqli_stmt_get_result($stmt);
             <div class="items-grid">
 
                 <?php
+
                 if (mysqli_num_rows($result) > 0) {
                     while ($item = mysqli_fetch_assoc($result)) {
                         ?>
                         <div class="item-card">
                             <div class="item-image">
-                                <?php
-                                if (!empty($item['image'])) {
-                                    ?>
-                                    <img src="../<?= htmlspecialchars($item['image']) ?>"
-                                        alt="<?= htmlspecialchars($item['item_name']) ?>">
-                                    <?php
-                                } else {
-                                    ?>
-                                    <div class="no-image">
-                                        No Image
-                                    </div>
-                                    <?php
-                                }
-                                ?>
+                        <?php
+
+                        if (!empty($item['image'])) {
+                            ?>
+                            <img src="../<?= htmlspecialchars($item['image']) ?>"
+                                alt="<?= htmlspecialchars($item['item_name']) ?>">
+                            <?php
+
+                        } else {
+                            ?>
+                            <div class="no-image">
+                                No Image
+                            </div>
+                            <?php
+
+                        }
+                        ?>
                             </div>
                             <div class="item-details">
                                 <span class="item-status found">
                                     Found
                                 </span>
                                 <h3>
-                                    <?= htmlspecialchars($item['item_name']) ?>
+                        <?= htmlspecialchars($item['item_name']) ?>
                                 </h3>
                                 <p>
                                     <strong>Category:</strong>
-                                    <?= htmlspecialchars($item['category']) ?>
+                        <?= htmlspecialchars($item['category']) ?>
                                 </p>
 
-                                <?php
+                        <?php
 
-                                if (!empty($item['location'])) {
-                                    ?>
-                                    <p>
-                                        <strong>Location:</strong>
-                                        <?= htmlspecialchars($item['location']) ?>
-                                    </p>
-                                    <?php
-                                }
-                                ?>
-                                <?php
-                                if (!empty($item['date_found'])) {
-                                    ?>
-                                    <p>
-                                        <strong>Date Found:</strong>
-                                        <?= htmlspecialchars($item['date_found']) ?>
-                                    </p>
-                                    <?php
-                                }
-                                ?>
+                        if (!empty($item['location'])) {
+                            ?>
+                            <p>
+                                <strong>Location:</strong>
+                            <?= htmlspecialchars($item['location']) ?>
+                            </p>
+                            <?php
+
+                        }
+                        ?>
+                        <?php
+
+                        if (!empty($item['date_found'])) {
+                            ?>
+                            <p>
+                                <strong>Date Found:</strong>
+                            <?= htmlspecialchars($item['date_found']) ?>
+                            </p>
+                            <?php
+
+                        }
+                        ?>
 
                                 <!-- Action Buttons -->
                                 <div class="item-actions">
@@ -163,6 +175,7 @@ $result = mysqli_stmt_get_result($stmt);
                             </div>
                         </div>
                         <?php
+
                     }
                 } else {
                     ?>
@@ -175,6 +188,7 @@ $result = mysqli_stmt_get_result($stmt);
                         </p>
                     </div>
                     <?php
+
                 }
                 ?>
             </div>
