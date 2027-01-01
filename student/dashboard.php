@@ -1,4 +1,5 @@
 <?php
+
 $current_page = 'dashboard';
 require "../includes/session-check.php";
 require "../includes/db.php";
@@ -42,13 +43,30 @@ $found_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as total 
                     <p>Found Items Reported</p>
                 </div>
             </div>
-            <h2 class="page-title">Quick Actions</h2>
-            <div class="quick-actions">
-                <a href="report-item.php" class="btn btn-danger">+ Report Lost Item</a>
-                <a href="report-item.php" class="btn btn-success">+ Report Found Item</a>
-                <a href="browse-items.php" class="btn btn-primary">Browse All Items</a>
-                <a href="my-reports.php" class="btn btn-warning">My Reports</a>
-            </div>
+            <?php
+
+            $stmt = mysqli_prepare($conn, "SELECT items.item_name, claims.status, claims.created_at
+        FROM claims JOIN items ON items.id = claims.item_id
+        WHERE claims.claimant_id = ?
+        ORDER BY claims.id DESC LIMIT 5");
+            mysqli_stmt_bind_param($stmt, "i", $_SESSION['user_id']);
+            mysqli_stmt_execute($stmt);
+            $claims = mysqli_stmt_get_result($stmt);
+            ?>
+            <h2 class="recent-title">My Recent Claims</h2>
+            <table class="recent-table" border="1px solid black">
+                <tr><th>Item</th><th>Date</th><th>Status</th></tr>
+                <?php while ($claim = mysqli_fetch_assoc($claims)) { ?>
+                    <tr>
+                        <td><?= htmlspecialchars($claim['item_name']) ?></td>
+                        <td><?= date('d M Y', strtotime($claim['created_at'])) ?></td>
+                        <td><span class="claim-status <?= $claim['status'] ?>"><?= $claim['status'] ?></span></td>
+                    </tr>
+                <?php } ?>
+                <?php if (mysqli_num_rows($claims) === 0) { ?>
+                    <tr><td colspan="3">No claims yet.</td></tr>
+                <?php } ?>
+            </table>
         </div>
     </div>
 </body>

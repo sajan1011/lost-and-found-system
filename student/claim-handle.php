@@ -7,7 +7,7 @@ $user_id = $_SESSION['user_id'];
 
 // Check form submission
 if ($_SERVER['REQUEST_METHOD'] != 'POST') {
-    header("Location: browse-item.php");
+    header("Location: browse-items.php");
     exit();
 }
 
@@ -17,7 +17,7 @@ $message = trim($_POST['message'] ?? '');
 
 if (!filter_var($item_id, FILTER_VALIDATE_INT) || $message == "") {
     $_SESSION['error'] = "Please provide a valid claim request.";
-    header("Location: browse-item.php");
+    header("Location: browse-items.php");
     exit();
 }
 
@@ -41,7 +41,7 @@ mysqli_stmt_close($stmt);
 
 if (!$item) {
     $_SESSION['error'] = "This item is no longer available for claiming.";
-    header("Location: browse-item.php");
+    header("Location: browse-items.php");
     exit();
 }
 

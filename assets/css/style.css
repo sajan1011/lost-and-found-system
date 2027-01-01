@@ -208,6 +208,29 @@ textarea {
   flex-wrap: wrap;
   gap: 12px;
 }
+.recent-title {
+  font-size: 18px;
+  margin: 32px 0 12px;
+}
+.recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.recent-table th,
+.recent-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.recent-table th {
+  background: var(--soft);
+  color: var(--muted);
+}
+.recent-table .claim-status {
+  margin-top: 0;
+}
 
 /* =========================    
     REPORT ITEM
