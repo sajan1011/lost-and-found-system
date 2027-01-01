@@ -15,6 +15,6 @@ $page = basename($_SERVER['PHP_SELF']);
             Claims</a></li>
         <li><a href="manage-students.php" class="<?= $page === 'manage-students.php' ? 'active' : '' ?>">Manage
             Students</a></li>
-        <li><a href="../logout.php">Logout</a></li>
+        <li><a href="../logout.php" class="logout-btn">Logout</a></li>
     </ul>
 </div>
