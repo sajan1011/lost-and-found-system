@@ -68,6 +68,13 @@ body {
   background: #fff;
   color: #11101d;
 }
+.sidebar h2 span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.6;
+}
 /* Main content */
 .main {
   flex: 1;
