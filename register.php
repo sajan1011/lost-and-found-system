@@ -18,7 +18,7 @@ session_start();
     <div class="register-container">
         <div class="register-box">
 
-            <h2>KBC College</h2>
+            <h2>KBC </h2>
             <h3>Lost &amp; Found System</h3>
             <p class="subtitle">Create a Student Account</p>
 
